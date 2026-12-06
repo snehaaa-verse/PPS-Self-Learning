@@ -1,67 +1,69 @@
-#include <stdio.h>
+
+#include <stdio.h>  // Includes standard input/output functions like printf(), scanf(), fopen(), etc.
 
 int main() {
-    // Declare a file pointer to work with the text file
-    FILE *fp;
+    FILE *fp;       // Declares a file pointer to access and perform operations on a file.
+    char name[50];  // Declares a character array to store the student's name.
+    int roll, i;    // Declares variables for roll number and loop counter.
 
-    // Declare variables to store the student's name, roll number and loop counter
-    char name[50];
-    int roll, i;
-
-    // Open students.txt in write mode to create or overwrite the file
+    // Opens the file "students.txt" in write mode.
+    // If the file does not exist, it will be created.
+    // If it already exists, its previous contents will be erased.
     fp = fopen("students.txt", "w");
 
-    // Check whether the file was successfully opened
+    // Checks whether the file was opened successfully.
     if (fp == NULL) {
-        printf("File cannot be opened.\n");
-        return 1; // Exit if the file cannot be opened
+        printf("File cannot be opened.\n");  // Displays an error message.
+        return 1;  // Terminates the program if the file cannot be opened.
     }
 
-    // Loop three times to collect information for three students
+    // Loop executes three times to accept details of three students.
     for (i = 1; i <= 3; i++) {
+
         printf("\nEnter details of student %d\n", i);
 
-        // Ask the user to enter the student's name
+        // Accepts the student's name from the user.
         printf("Enter name: ");
-        scanf("%49s", name);
+        scanf("%49s", name);  // Reads the name and prevents buffer overflow.
 
-        // Ask the user to enter the student's roll number
+        // Accepts the student's roll number.
         printf("Enter roll number: ");
-        scanf("%d", &roll);
+        scanf("%d", &roll);  // Stores the entered roll number in the variable.
 
-        // Write the student's record into the text file
+        // Writes the student number into the file.
         fprintf(fp, "Student %d\n", i);
+
+        // Writes the student's name into the file.
         fprintf(fp, "Name: %s\n", name);
+
+        // Writes the student's roll number into the file.
         fprintf(fp, "Roll Number: %d\n\n", roll);
     }
 
-    // Close the file after writing all three records
+    // Closes the file after writing all student records.
     fclose(fp);
 
-    // Reopen the file in read mode to retrieve stored information
+    // Reopens the same file in read mode to display stored records.
     fp = fopen("students.txt", "r");
 
-    // Check whether the file was successfully opened for reading
+    // Checks whether the file was opened successfully for reading.
     if (fp == NULL) {
         printf("File cannot be read.\n");
-        return 1;
+        return 1;  // Terminates the program if reading fails.
     }
 
-    // Display a heading before printing the stored records
+    // Displays a heading before printing the stored records.
     printf("\nStored student records:\n\n");
 
-    // Declare a variable to read one character at a time
-    char ch;
+    char ch;  // Declares a character variable to read the file character by character.
 
-    // Read each character from the file until the end is reached
+    // Reads one character at a time until the end of the file (EOF).
     while ((ch = fgetc(fp)) != EOF) {
-        // Print the character read from the file
-        putchar(ch);
+        putchar(ch);  // Displays each character on the screen.
     }
 
-    // Close the file after reading its contents
+    // Closes the file after completing the reading operation.
     fclose(fp);
 
-    // Return 0 to indicate successful program execution
-    return 0;
+    return 0;  // Indicates successful execution of the program.
 }
