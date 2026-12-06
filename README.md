@@ -12,10 +12,12 @@ Welcome to my repository for the Programming Through Problem Solving (PPS) cours
 
 ## 📁 Repository Structure
 
-- `assignment1.c` - AI Coding Tutor & Error Debugging
-- `assignment2.c` - Basic File I/O (Write & Read)
-- `assignment3.c` - Multiple Student Records Handling via Loops
-- `assignment5.c` - AI Code Documentation
+- `assignment1_a.c` - Syntax Error Debugging
+- `assignment1_b.c` - Logical Error Debugging
+- `assignment1_c.c` - Infinite Loop Debugging
+- `assignment2.c` - Basic File I/O (Write and Read)
+- `assignment3.c` - Multiple Student Records Using Loops
+- `assignment5.c` - AI-Assisted Code Documentation
 
 ## 📚 Assignments
 
