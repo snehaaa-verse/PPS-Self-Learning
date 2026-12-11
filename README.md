@@ -41,31 +41,25 @@ Adding comments and documentation to C programs using AI.
 To compile and run a C program, use the following commands in the terminal.
 
 Assignment 1a:
-
-gcc assignment1a.c -o assignment1a
+gcc assignment1_a.c -o assignment1a
 ./assignment1a
 
 Assignment 1b:
-
-gcc assignment1b.c -o assignment1b
+gcc assignment1_b.c -o assignment1b
 ./assignment1b
 
 Assignment 1c:
-
-gcc assignment1c.c -o assignment1c
+gcc assignment1_c.c -o assignment1c
 ./assignment1c
 
 Assignment 2:
-
 gcc assignment2.c -o assignment2
 ./assignment2
 
 Assignment 3:
-
 gcc assignment3.c -o assignment3
 ./assignment3
 
 Assignment 5:
-
 gcc assignment5.c -o assignment5
 ./assignment5
